@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Study Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-bg': '#FAF6EF',
+        'light-on-bg': '#1B2321',
+        'light-bg-subtle': '#F1EADF',
+        'light-on-bg-subtle': '#1B2321',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B2321',
+        'light-border': '#E4DACB',
+        'light-ink': '#1B2321',
+        'light-ink-muted': '#5F6B67',
+        'light-primary': '#0F4C45',
+        'light-on-primary': '#FAF6EF',
+        'light-primary-hover': '#0A3833',
+        'light-primary-soft': '#DCEBE7',
+        'light-on-primary-soft': '#0F4C45',
+        'light-accent': '#FF6A4D',
+        'light-on-accent': '#1B2321',
+        'light-accent-soft': '#FFE3DC',
+        'light-on-accent-soft': '#1B2321',
+        'light-highlight': '#F4B942',
+        'light-on-highlight': '#1B2321',
+        'light-highlight-soft': '#FDF0CC',
+        'light-on-highlight-soft': '#1B2321',
+        'light-success': '#2FA67A',
+        'light-on-success': '#1B2321',
+        'light-danger': '#C8414B',
+        'light-on-danger': '#FFFFFF',
+        'light-lilac': '#B9A7F0',
+        'dark-bg': '#0D1614',
+        'dark-on-bg': '#EAF1EE',
+        'dark-bg-subtle': '#121E1B',
+        'dark-on-bg-subtle': '#EAF1EE',
+        'dark-surface': '#172623',
+        'dark-on-surface': '#EAF1EE',
+        'dark-border': '#243632',
+        'dark-ink': '#EAF1EE',
+        'dark-ink-muted': '#98A9A3',
+        'dark-primary': '#5FD3A8',
+        'dark-on-primary': '#0D1614',
+        'dark-primary-hover': '#49BC92',
+        'dark-primary-soft': '#1B342E',
+        'dark-on-primary-soft': '#EAF1EE',
+        'dark-accent': '#FF7F63',
+        'dark-on-accent': '#0D1614',
+        'dark-accent-soft': '#3D221C',
+        'dark-on-accent-soft': '#EAF1EE',
+        'dark-highlight': '#F7C65A',
+        'dark-on-highlight': '#0D1614',
+        'dark-highlight-soft': '#362C14',
+        'dark-on-highlight-soft': '#EAF1EE',
+        'dark-success': '#45C496',
+        'dark-on-success': '#0D1614',
+        'dark-danger': '#E86A74',
+        'dark-on-danger': '#0D1614',
+        'dark-lilac': '#B9A7F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'base': '250ms',
+        'slow': '400ms',
+        'hero': '700ms',
+      },
+      transitionDelay: {
+        'fast': '0ms',
+        'base': '0ms',
+        'slow': '0ms',
+        'hero': '0ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'base': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'slow': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    try {
+      if (localStorage.getItem('study-desk-theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+    function switchAuthTab(mode) {
+      const loginBtn = document.getElementById('tab-login');
+      const signupBtn = document.getElementById('tab-signup');
+      const submitLabel = document.getElementById('auth-submit-label');
+      const nameWrap = document.getElementById('signup-name-wrap');
+      if (mode === 'signup') {
+        loginBtn.setAttribute('aria-selected', 'false');
+        signupBtn.setAttribute('aria-selected', 'true');
+        loginBtn.className = 'min-h-[40px] px-4 py-2 rounded-sm text-light-ink-muted dark:text-dark-ink-muted transition-colors duration-fast';
+        signupBtn.className = 'min-h-[40px] px-4 py-2 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-fast';
+        nameWrap.classList.remove('hidden');
+        submitLabel.textContent = 'Create account';
+      } else {
+        loginBtn.setAttribute('aria-selected', 'true');
+        signupBtn.setAttribute('aria-selected', 'false');
+        signupBtn.className = 'min-h-[40px] px-4 py-2 rounded-sm text-light-ink-muted dark:text-dark-ink-muted transition-colors duration-fast';
+        loginBtn.className = 'min-h-[40px] px-4 py-2 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-fast';
+        nameWrap.classList.add('hidden');
+        submitLabel.textContent = 'Log in to desk';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+</head>
+<body class="bg-light-bg text-light-on-bg dark:bg-dark-bg dark:text-dark-on-bg font-body">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Form Column -->
+    <main class="lg:col-span-6 flex flex-col justify-between px-6 sm:px-12 py-8 max-w-xl mx-auto w-full">
+      <header class="flex items-center justify-between">
+        <a href="../landing/Landing.html" class="inline-flex items-center gap-2.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary inline-flex items-center justify-center">
+            <i data-lucide="book-open" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-bg dark:text-dark-on-bg">Study Desk</span>
+        </a>
+        <a href="../landing/Landing.html" data-design-text-token="label-md" class="font-label text-label-md text-light-ink-muted hover:text-light-on-bg dark:text-dark-ink-muted">Back home</a>
+      </header>
+
+      <section class="my-auto py-10 flex flex-col gap-6">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-bg dark:text-dark-on-bg mb-2">Welcome back to your desk</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted text-balance">Pick up your courses, notes, and quiz streaks right where you left off.</p>
+        </div>
+
+        <!-- Tabs: Login / Signup -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-1 rounded bg-light-bg-subtle dark:bg-dark-bg-subtle border border-light-border dark:border-dark-border">
+          <button role="tab" id="tab-login" aria-selected="true" onclick="switchAuthTab(&#39;login&#39;)" class="min-h-[40px] px-4 py-2 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-fast">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Log in</span>
+          </button>
+          <button role="tab" id="tab-signup" aria-selected="false" onclick="switchAuthTab(&#39;signup&#39;)" class="min-h-[40px] px-4 py-2 rounded-sm text-light-ink-muted dark:text-dark-ink-muted transition-colors duration-fast">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sign up</span>
+          </button>
+        </div>
+
+        <!-- Social + Test Account Quick Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="window.location.href=&#39;../dashboard/Dashboard.html&#39;" class="min-h-[44px] px-4 py-2.5 rounded bg-light-surface hover:bg-light-bg-subtle text-light-on-surface dark:bg-dark-surface dark:hover:bg-dark-bg-subtle dark:text-dark-on-surface border border-light-border dark:border-dark-border inline-flex items-center justify-center gap-2 transition-colors duration-fast">
+            <i data-lucide="chrome" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Continue with Google</span>
+          </button>
+
+          <a href="../dashboard/Dashboard.html" class="min-h-[44px] px-4 py-2.5 rounded bg-light-primary-soft hover:bg-light-bg-subtle text-light-on-primary-soft dark:bg-dark-primary-soft dark:text-dark-on-primary-soft border border-light-primary/30 inline-flex items-center justify-center gap-2 transition-colors duration-fast">
+            <i data-lucide="sparkles" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Use test account</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="h-px flex-1 bg-light-border dark:bg-dark-border"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted">or with email</span>
+          <span class="h-px flex-1 bg-light-border dark:bg-dark-border"></span>
+        </div>
+
+        <form action="../dashboard/Dashboard.html" class="flex flex-col gap-4">
+          <label id="signup-name-wrap" class="hidden flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Full name</span>
+            <input type="text" placeholder="Maya Lin" class="min-h-[44px] w-full rounded px-3.5 py-2.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary-soft text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email address</span>
+            <input type="email" value="maya@studydesk.edu" required class="min-h-[44px] w-full rounded px-3.5 py-2.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary-soft text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
+              <a href="#" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Forgot password?</a>
+            </div>
+            <input type="password" value="••••••••••••" required class="min-h-[44px] w-full rounded px-3.5 py-2.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary-soft text-body-md">
+          </label>
+
+          <button type="submit" class="min-h-[48px] mt-2 w-full rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary inline-flex items-center justify-center gap-2 transition-transform duration-fast hover:-translate-y-0.5 active:scale-[0.97]">
+            <span id="auth-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Log in to desk</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </form>
+      </section>
+
+      <footer class="pt-4 border-t border-light-border dark:border-dark-border">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-ink-muted dark:text-dark-ink-muted">Test account is pre-loaded with 3 courses and a 5-day study streak.</p>
+      </footer>
+    </main>
+
+    <!-- Right Illustrated Panel -->
+    <aside class="lg:col-span-6 bg-light-bg-subtle dark:bg-dark-bg-subtle border-l border-light-border dark:border-dark-border p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="rounded-xl overflow-hidden border border-light-border dark:border-dark-border shadow-md bg-light-surface dark:bg-dark-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXRjZ2z9nYtl6ClT2XT0TbMFU-eG3VWcKPLwR2i9QJkvklSSjK9JRzeGYpbZXcDFjEXq_SPwpHdn-ucm_mYw2YwOgOKoydETT2NmdH5ZHUlUi3lcDLawQ0NaCy7rTYqDwR-RViPQih5ra2HZkpHhrpobmR4mbSWDDBgDJh4m6rT1-G-zM41KtWEACOz2xmTJbYTSsMRHGZhLfy0otcZQ8wz40-pZGIwDOGuCO_xrIHzY506YkKGzPQvEyW" alt="Warm sunlit wooden study desk with an open notebook and mug" class="w-full h-[460px] object-cover">
+      </div>
+
+      <blockquote class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-light-primary dark:text-dark-primary">
+          <i data-lucide="lightbulb" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Study tip · Active recall</span>
+        </div>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">&#34;Testing yourself right after watching a 15-minute explanation doubles retention compared to re-watching.&#34;</p>
+      </blockquote>
+    </aside>
+  </div>
+
+
+</body></html>

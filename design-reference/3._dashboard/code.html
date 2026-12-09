@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Desk — Study Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-bg': '#FAF6EF',
+        'light-on-bg': '#1B2321',
+        'light-bg-subtle': '#F1EADF',
+        'light-on-bg-subtle': '#1B2321',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B2321',
+        'light-border': '#E4DACB',
+        'light-ink': '#1B2321',
+        'light-ink-muted': '#5F6B67',
+        'light-primary': '#0F4C45',
+        'light-on-primary': '#FAF6EF',
+        'light-primary-hover': '#0A3833',
+        'light-primary-soft': '#DCEBE7',
+        'light-on-primary-soft': '#0F4C45',
+        'light-accent': '#FF6A4D',
+        'light-on-accent': '#1B2321',
+        'light-accent-soft': '#FFE3DC',
+        'light-on-accent-soft': '#1B2321',
+        'light-highlight': '#F4B942',
+        'light-on-highlight': '#1B2321',
+        'light-highlight-soft': '#FDF0CC',
+        'light-on-highlight-soft': '#1B2321',
+        'light-success': '#2FA67A',
+        'light-on-success': '#1B2321',
+        'light-danger': '#C8414B',
+        'light-on-danger': '#FFFFFF',
+        'light-lilac': '#B9A7F0',
+        'dark-bg': '#0D1614',
+        'dark-on-bg': '#EAF1EE',
+        'dark-bg-subtle': '#121E1B',
+        'dark-on-bg-subtle': '#EAF1EE',
+        'dark-surface': '#172623',
+        'dark-on-surface': '#EAF1EE',
+        'dark-border': '#243632',
+        'dark-ink': '#EAF1EE',
+        'dark-ink-muted': '#98A9A3',
+        'dark-primary': '#5FD3A8',
+        'dark-on-primary': '#0D1614',
+        'dark-primary-hover': '#49BC92',
+        'dark-primary-soft': '#1B342E',
+        'dark-on-primary-soft': '#EAF1EE',
+        'dark-accent': '#FF7F63',
+        'dark-on-accent': '#0D1614',
+        'dark-accent-soft': '#3D221C',
+        'dark-on-accent-soft': '#EAF1EE',
+        'dark-highlight': '#F7C65A',
+        'dark-on-highlight': '#0D1614',
+        'dark-highlight-soft': '#362C14',
+        'dark-on-highlight-soft': '#EAF1EE',
+        'dark-success': '#45C496',
+        'dark-on-success': '#0D1614',
+        'dark-danger': '#E86A74',
+        'dark-on-danger': '#0D1614',
+        'dark-lilac': '#B9A7F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'base': '250ms',
+        'slow': '400ms',
+        'hero': '700ms',
+      },
+      transitionDelay: {
+        'fast': '0ms',
+        'base': '0ms',
+        'slow': '0ms',
+        'hero': '0ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'base': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'slow': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    try {
+      if (localStorage.getItem('study-desk-theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('study-desk-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+</head>
+<body class="bg-light-bg text-light-on-bg dark:bg-dark-bg dark:text-dark-on-bg font-body transition-colors duration-base">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-bg/95 dark:bg-dark-bg/95 border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="../landing/Landing.html" class="inline-flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary inline-flex items-center justify-center">
+              <i data-lucide="book-open" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-bg dark:text-dark-on-bg">Study Desk</span>
+          </a>
+          <nav aria-label="App navigation" class="hidden sm:flex items-center gap-2">
+            <a href="Dashboard.html" aria-current="page" class="min-h-[40px] px-3.5 py-2 rounded bg-light-primary-soft text-light-on-primary-soft dark:bg-dark-primary-soft dark:text-dark-on-primary-soft font-label text-label-md inline-flex items-center">My courses</a>
+            <a href="../profile/Profile.html" class="min-h-[40px] px-3.5 py-2 rounded text-light-ink-muted hover:text-light-on-bg dark:text-dark-ink-muted dark:hover:text-dark-on-bg font-label text-label-md inline-flex items-center">Profile &amp; stats</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-highlight-soft text-light-on-highlight-soft dark:bg-dark-highlight-soft dark:text-dark-on-highlight-soft">
+            <i data-lucide="flame" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">5-day streak</span>
+          </span>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="min-h-[44px] min-w-[44px] rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-bg-subtle">
+            <i data-lucide="sun-moon" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <a href="../profile/Profile.html" class="inline-flex items-center gap-2 p-1 rounded-full border border-light-border dark:border-dark-border hover:border-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZU829but6tsCqzcNQ8PfcGnzae90j9hLkS0w8sam2_YmI0E4MvdgTGkfzDF4UIliRA1tPC4x0yQ1TDyp4-q4p8_apBeR1ijcExJoCQsd2PAgWPBU306QXZ2m4ZoGoDqdwQHoL38kVCKjtbiKqSXzxy0xD23MfaDCr-7kjOtIoMT2d8oBZIunOBHMUTKvNYEyWI5f_vbvOuike1iW0ZjcPrUtMveC5AqQBnOgzlhgPwvQznGI" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-6 py-10 flex flex-col gap-10">
+      <!-- URL Input Card + Live Video Preview -->
+      <section class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-6 shadow-sm flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Start a new course</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-ink-muted dark:text-dark-ink-muted">Paste any YouTube video or playlist link to preview and generate chapters.</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary inline-flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Valid YouTube link detected</span>
+          </span>
+        </div>
+
+        <form action="../generation/Generation.html" class="flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row gap-3">
+            <label for="dash-url" class="sr-only">YouTube URL</label>
+            <input id="dash-url" type="url" value="https://www.youtube.com/watch?v=kV02_s2xT9E" class="min-h-[48px] flex-1 rounded px-4 py-2.5 bg-light-bg dark:bg-dark-bg text-light-on-bg dark:text-dark-on-bg border border-light-primary dark:border-dark-primary focus:outline-none focus:ring-2 focus:ring-light-primary-soft text-body-md">
+            <button type="submit" class="min-h-[48px] px-6 py-3 rounded-full bg-light-accent text-light-on-accent dark:bg-dark-accent dark:text-dark-on-accent inline-flex items-center justify-center gap-2 font-label text-label-lg shadow-sm transition-transform duration-fast hover:-translate-y-0.5 active:scale-[0.97]">
+              <span data-design-text-token="label-lg">Generate course</span>
+              <i data-lucide="sparkles" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Live Preview Card -->
+          <div class="rounded-lg bg-light-bg-subtle dark:bg-dark-bg-subtle border border-light-border dark:border-dark-border p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPbPdtOXmw6Mu0jxtmyPEwlxWXH3E6846vOXf76oCvCmTAsJlWAtjeSh4oq8Gh8dp2YfARdh4N1_lPhWqOl1BFP_pDjl9GOoJo9XobE1wTeRBX65yLBivSCklvZNlSU4mlVKANMVQxV2SdXFOxN8v2rfVwxM8bcwsDpeHEEiUcbAJ7kUb_kAABTNr_T1QVMj0px4Ft-nM0a-rhEePYMBEGQTPzmCAqH0v8Z2skXDXZIePN7MZ9-aH2vYWi3TF7" alt="Video preview thumbnail" class="w-full sm:w-44 h-24 object-cover rounded shrink-0">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted">Single video</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted">28:14</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-bg dark:text-dark-on-bg">How Grid-Scale Renewables Actually Work</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-ink-muted dark:text-dark-ink-muted">Engineering Explained · Estimated 5 sections &amp; 15 quiz questions</p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Course filters">
+            <button type="button" aria-pressed="true" class="min-h-[40px] px-4 py-1.5 rounded-full bg-light-primary-soft text-light-on-primary-soft dark:bg-dark-primary-soft dark:text-dark-on-primary-soft border border-light-primary dark:border-dark-primary font-label text-label-md">All (3)</button>
+            <button type="button" aria-pressed="false" class="min-h-[40px] px-4 py-1.5 rounded-full bg-light-surface hover:bg-light-bg-subtle text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-md">In progress (2)</button>
+            <button type="button" aria-pressed="false" class="min-h-[40px] px-4 py-1.5 rounded-full bg-light-surface hover:bg-light-bg-subtle text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-md">Completed (1)</button>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-light-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" stroke-width="1.75" aria-hidden="true"></i>
+            <label for="course-search" class="sr-only">Search courses</label>
+            <input id="course-search" type="search" placeholder="Search your courses..." class="min-h-[44px] w-full rounded pl-10 pr-4 py-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-ink-muted focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+        </div>
+
+        <!-- Course Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1 -->
+          <article class="group rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border overflow-hidden shadow-sm hover:shadow-md transition-transform duration-fast hover:-translate-y-0.5 flex flex-col justify-between">
+            <div>
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAg6cixAZ1wrNgItThWe2doRRsO3kvNuUQ5zgSUUMYImn7CmQJPVrF1urT_G4v6ic_Tv4shf4V1imMVvjeWM-XgXrhD-blNLBM7PJY1UrQEhVa6-FVndwzPwIVTCRatEu39QAjD0wKkELg3xZwc9tXzakpZGBuC7ac2I4PnoFkaemaFc5HJFZ2UgWDlaEaxXhtzEdNHf8k9ADD5M8o1Jg5gJJ2ujF1q6Rm3PUYn3Zt4ZZDYwmL_O4mk1Z9cgQ" alt="Neural Networks from Scratch" class="w-full h-44 object-cover transition-transform duration-base group-hover:scale-[1.04]">
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Neural Networks from Scratch</h3>
+                <div class="flex items-center justify-between gap-3">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-ink-muted dark:text-dark-ink-muted">4 sections · 12 topics · 48m</p>
+                  <div class="flex items-center gap-1.5 shrink-0" title="68% complete">
+                    <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" class="text-light-bg-subtle dark:text-dark-bg-subtle"></circle>
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="30" stroke-linecap="round" class="text-light-highlight dark:text-dark-highlight"></circle>
+                    </svg>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">68%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2">
+              <a href="../learning-view/LearningView.html" class="min-h-[44px] w-full rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary inline-flex items-center justify-center gap-2 font-label text-label-md">
+                <span data-design-text-token="label-md">Continue</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border overflow-hidden shadow-sm hover:shadow-md transition-transform duration-fast hover:-translate-y-0.5 flex flex-col justify-between">
+            <div>
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHLiSErHc50eeCyfm2Ogxl1Zt0YEJiknQDsgUy606mQxSpKarYyYNl6tEvulDSBknsT9LyprhhHtrDfTqAVJCZrDwfGIJQRD6uhPJTZ9s_wMK8wxg_HRWeQN1hpw6gXwYyW1qrrH6XZZWINMvKZGArkt3XZaMcgU0J--O9Irt7gkdty26QnaNs-CYBy6b8NT8OdtOdrW9ZyHvNP6LsEGNwr0SjjR2RLzP-siV4TLlJB081yKv6pudhGohVN1Y" alt="Grid Systems &amp; Editorial Typography" class="w-full h-44 object-cover transition-transform duration-base group-hover:scale-[1.04]">
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Grid Systems &amp; Typography</h3>
+                <div class="flex items-center justify-between gap-3">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-ink-muted dark:text-dark-ink-muted">4 sections · 10 topics · 42m</p>
+                  <div class="flex items-center gap-1.5 shrink-0" title="35% complete">
+                    <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" class="text-light-bg-subtle dark:text-dark-bg-subtle"></circle>
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="61" stroke-linecap="round" class="text-light-highlight dark:text-dark-highlight"></circle>
+                    </svg>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">35%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2">
+              <a href="../course-overview/CourseOverview.html" class="min-h-[44px] w-full rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary inline-flex items-center justify-center gap-2 font-label text-label-md">
+                <span data-design-text-token="label-md">Continue</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border overflow-hidden shadow-sm hover:shadow-md transition-transform duration-fast hover:-translate-y-0.5 flex flex-col justify-between">
+            <div>
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPbPdtOXmw6Mu0jxtmyPEwlxWXH3E6846vOXf76oCvCmTAsJlWAtjeSh4oq8Gh8dp2YfARdh4N1_lPhWqOl1BFP_pDjl9GOoJo9XobE1wTeRBX65yLBivSCklvZNlSU4mlVKANMVQxV2SdXFOxN8v2rfVwxM8bcwsDpeHEEiUcbAJ7kUb_kAABTNr_T1QVMj0px4Ft-nM0a-rhEePYMBEGQTPzmCAqH0v8Z2skXDXZIePN7MZ9-aH2vYWi3TF7" alt="Clean Grid &amp; Storage Fundamentals" class="w-full h-44 object-cover transition-transform duration-base group-hover:scale-[1.04]">
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Clean Grid &amp; Storage Basics</h3>
+                <div class="flex items-center justify-between gap-3">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-ink-muted dark:text-dark-ink-muted">3 sections · 9 topics · Quiz 92%</p>
+                  <div class="flex items-center gap-1.5 shrink-0" title="100% complete">
+                    <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" class="text-light-bg-subtle dark:text-dark-bg-subtle"></circle>
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="0" stroke-linecap="round" class="text-light-highlight dark:text-dark-highlight"></circle>
+                    </svg>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">100%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2">
+              <a href="../course-overview/CourseOverview.html" class="min-h-[44px] w-full rounded bg-light-surface hover:bg-light-bg-subtle text-light-on-surface dark:bg-dark-surface dark:hover:bg-dark-bg-subtle dark:text-dark-on-surface border border-light-border dark:border-dark-border inline-flex items-center justify-center gap-2 font-label text-label-md">
+                <span data-design-text-token="label-md">Review course</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
